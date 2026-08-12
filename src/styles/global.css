@@ -1,0 +1,148 @@
+/* ZUNAVO design tokens
+   Palette: deep navy-ink base, a single signal-teal accent (the "verified" glow),
+   warm amber reserved only for unread/alert states.
+   Type: 'Space Grotesk' for display (geometric, a little technical — reads like a
+   secure-systems wordmark), 'Inter' for body/UI.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink-950: #0a0e17;
+  --ink-900: #10151f;
+  --ink-800: #161d2b;
+  --ink-700: #1f2838;
+  --ink-600: #2b3549;
+  --ink-500: #445067;
+  --ink-300: #8590a6;
+  --ink-100: #cdd4e0;
+  --paper: #f5f7fa;
+
+  --signal: #5de0c6;
+  --signal-dim: #3aa88f;
+  --signal-glow: rgba(93, 224, 198, 0.18);
+
+  --amber: #f2b544;
+  --danger: #ef6a6a;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--ink-950);
+  color: var(--ink-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  color: #fff;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a { color: inherit; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  background: var(--ink-800);
+  border: 1px solid var(--ink-600);
+  color: var(--ink-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 15px;
+  transition: border-color 0.15s ease;
+  width: 100%;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--signal);
+}
+
+input::placeholder { color: var(--ink-500); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--signal);
+  color: var(--ink-950);
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--ink-600);
+  color: var(--ink-100);
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--ink-500); }
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.card {
+  background: var(--ink-900);
+  border: 1px solid var(--ink-700);
+  border-radius: var(--radius-lg);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.hint-text {
+  color: var(--ink-300);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  letter-spacing: 0.03em;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--ink-600); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
